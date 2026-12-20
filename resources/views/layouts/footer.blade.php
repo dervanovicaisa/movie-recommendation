@@ -5,7 +5,7 @@
             <div class="col-lg-4 col-md-4 mb-3">
                 <h5>TRACK<span>MOVIE</span></h5>
                 <p>
-                    Discover movies, explore new stories
+                    Discover tv shows, explore new stories
                     and find your next favorite film.
                 </p>
             </div>
@@ -23,7 +23,7 @@
                 <h5>About Us</h5>
                 <p>
                     Track Movie is your place to discover
-                    movies and explore cinematic experiences.
+                    tv shows and explore cinematic experiences.
                 </p>
             </div>
 

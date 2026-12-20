@@ -50,7 +50,7 @@
             </h1>
 
             <p>
-                Discover movies, explore new stories and keep track
+                Discover tv shows, explore new stories and keep track
                 of your favorite films.
                 Start your movie journey today.
             </p>

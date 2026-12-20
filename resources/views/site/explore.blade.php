@@ -10,11 +10,11 @@
     <div class="recommendations-header mb-5">
 
         <span class="recommendations-label">
-            <i class="fas fa-magic mr-2"></i>
+            <i class="fas fa-magic"></i>
             PERSONALIZED FOR YOU
         </span>
 
-        <h2 class="mt-3 mb-2">Movie Recommendations</h2>
+        <h2 class="mt-3 mb-2">TV Shows Recommendations</h2>
 
         <p>
             Discover new series based on your watchlist and similar interests.

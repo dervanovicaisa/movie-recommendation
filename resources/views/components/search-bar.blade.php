@@ -6,7 +6,7 @@
         </h2>
 
         <p class="text-muted mb-0">
-            Discover movies and manage your personal watchlist.
+            Discover tv shows and manage your personal watchlist.
         </p>
     </div>
 
