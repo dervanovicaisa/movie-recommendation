@@ -1,0 +1,106 @@
+
+/* LOGIN PAGE */
+
+body {
+    background: #0b0d19;
+    font-family: 'Poppins', sans-serif;
+}
+
+.login-container {
+    min-height: 75vh;
+}
+
+/* Login card */
+
+.card {
+    border-radius: 18px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.card .form-control {
+    height: 48px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.card .form-control:focus {
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+.card label {
+    color: #25253a;
+    font-size: 14px;
+}
+
+/* Login button */
+
+.card .btn-primary {
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.card .btn-primary:hover {
+    background: linear-gradient(135deg, #6d28d9, #3730a3);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(79, 70, 229, 0.3);
+}
+
+/* Forgot password */
+
+.card a.text-primary {
+    color: #6d28d9 !important;
+    text-decoration: none;
+}
+
+.card a.text-primary:hover {
+    text-decoration: underline;
+}
+
+/* Sign up side */
+
+.login-side {
+    background: linear-gradient(135deg, #171b35, #4f46e5);
+    color: #fff;
+}
+
+.login-side h2 {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.login-side p {
+    color: #d8d9ed;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.login-side .btn-outline-light {
+    border: 2px solid #fff;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.login-side .btn-outline-light:hover {
+    background: #fff;
+    color: #4f46e5;
+}
+
+/* Responsive */
+
+@media (max-width: 767px) {
+    .card .col-md-6 {
+        padding: 30px !important;
+    }
+
+    .login-side h2 {
+        font-size: 26px;
+    }
+}

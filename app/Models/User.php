@@ -11,6 +11,10 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
+    protected $attributes = [
+        'is_admin' => 0,
+    ];
+
     /**
      * The attributes that are mass assignable.
      *
@@ -40,4 +44,16 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+
+    public function watchlists()
+    {
+        return $this->hasMany(Watchlist::class, 'user_id');
+    }
+
+    public function genres()
+    {
+        return $this->hasMany(MovieGenres::class, 'user_id');
+    }
+
 }

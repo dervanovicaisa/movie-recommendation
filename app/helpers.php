@@ -3,61 +3,114 @@
 use App\Models\MovieGenres;
 use Illuminate\Support\Facades\Auth;
 
-function explore_alike_genre(array $a)
+/**
+ * Finds the genres most similar to the user's preferred genres.
+ */
+function explore_alike_genre(array $movies): array
 {
-    $user = MovieGenres::where('user_id', Auth::id())->get()->pluck('genre')->toArray();
-    $distance = [];
-    for ($i = 0; $i < sizeof(getSameGenre($a)); $i++) {
-        $result[$i] = eucDistanceFormula(getSameGenre($a)[$i],   array_count_values($user));
-        $distance[$i] = array(
-            'distance' => $result[$i],
-            'genre' => getSameGenre($a)[$i]
-        );
-    }
-    for ($i = 0; $i < sizeof($distance); $i++) {
-        if (min($result) == $distance[$i]['distance']) {
-            $new_array =  array_keys($distance[$i]['genre']);
+    $userId = Auth::id();
 
+    if (!$userId || empty($movies)) {
+        return [];
+    }
+
+    // Get the user's preferred genres.
+    $userGenres = MovieGenres::where('user_id', $userId)
+        ->pluck('genre')
+        ->toArray();
+
+    if (empty($userGenres)) {
+        return [];
+    }
+
+    $userGenreCounts = array_count_values($userGenres);
+
+    // Count genres for each movie.
+    $movieGenres = getSameGenre($movies);
+
+    if (empty($movieGenres)) {
+        return [];
+    }
+
+    $distances = [];
+
+    foreach ($movieGenres as $genreCounts) {
+        $distances[] = [
+            'distance' => eucDistanceFormula(
+                $genreCounts,
+                $userGenreCounts
+            ),
+            'genres' => $genreCounts
+        ];
+    }
+
+    // Find the movie with the smallest distance.
+    $closestMovie = collect($distances)
+        ->sortBy('distance')
+        ->first();
+
+    return array_keys($closestMovie['genres'] ?? []);
+}
+
+
+/**
+ * Counts how often each genre appears in every movie.
+ */
+function getSameGenre(array $movies): array
+{
+    $result = [];
+
+    foreach ($movies as $movie) {
+        $genres = $movie['genres'] ?? [];
+
+        if (!is_array($genres)) {
+            continue;
         }
+
+        $genres = array_filter($genres, function ($genre) {
+            return is_string($genre) && trim($genre) !== '';
+        });
+
+        $result[] = array_count_values($genres);
     }
-    // dd($new_array);
-    return $new_array;
+
+    return $result;
 }
 
 
-function getSameGenre(array $a)
+/**
+ * Calculates the Euclidean distance between two genre arrays.
+ */
+function eucDistanceFormula(array $a, array $b): float
 {
-    for ($i = 0; $i < sizeof($a); $i++) {
+    // Get all unique genres from both arrays.
+    $genres = array_unique(array_merge(
+        array_keys($a),
+        array_keys($b)
+    ));
 
-        $getArrayOfGenre[$i] = array_count_values($a[$i]['genres']);
+    $sum = 0;
+
+    foreach ($genres as $genre) {
+        $x = $a[$genre] ?? 0;
+        $y = $b[$genre] ?? 0;
+
+        $sum += ($x - $y) ** 2;
     }
-    return $getArrayOfGenre;
+
+    return sqrt($sum);
 }
 
-function eucDistanceFormula(array $a, array $b)
+
+/**
+ * Converts array values into JSON-encoded strings.
+ */
+function myArrayFunc(array $arr): array
 {
-
-    // $a = array_intersect_key($a, $b); 
-    // $b = array_intersect_key($b, $a);
-
-
-    return
-        array_sum(
-            array_map(
-                function ($x, $y) {
-                    return abs($x - $y) ** 2;
-                },
-                $a,
-                $b
-            )
-        ) ** (1 / 2);
-}
-
-function  myArrayFunc($arr)
-{
-    $newArray =  array();
-    for ($i = 0; $i < sizeof($arr); $i++) {
-        $newArray[$i] =   '"' . $arr[$i] . '"';
-    }
-    return $newArray;
+    return array_map(function ($value) {
+        return json_encode(
+            (string) $value,
+            JSON_UNESCAPED_UNICODE
+        );
+    }, $arr);
 }

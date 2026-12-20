@@ -1,35 +1,59 @@
-var searchRequest = null;
-$(function() {
-    $("#search").on("keyup", function() {
-        var that = this,
-            value = $(this).val();
-        if (searchRequest != null) searchRequest.abort();
+
+$(document).ready(function () {
+
+    let searchRequest = null;
+
+    $("#search").on("keyup", function () {
+
+        let input = $(this);
+        let value = input.val().trim();
+
+        // Prekini prethodnu pretragu
+        if (searchRequest !== null) {
+            searchRequest.abort();
+        }
+
+        // Ako je polje prazno, očisti rezultate
+        if (value.length === 0) {
+            $(".search_result").empty();
+            history.replaceState({}, "", "/search");
+            return;
+        }
+
         searchRequest = $.ajax({
-            headers: {
-                "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content")
-            },
-            type: "get",
+            type: "GET",
             url: "/search",
             data: {
                 search_keyword: value
             },
-            dataType: "text",
-            success: function(msg) {
-                if (value == $(that).val()) {
-                    var url =  "http://127.0.0.1:8000/search?search_keyword=" + value;
+            dataType: "html",
+
+            success: function (response) {
+
+                // Prikaži rezultate samo za aktuelni unos
+                if (value === input.val().trim()) {
+                    $(".search_result").html(response);
+
+                    // Promijeni URL bez osvježavanja stranice
+                    const params = new URLSearchParams({
+                        search_keyword: value
+                    });
+
                     history.replaceState(
-                        { page: window.location.hostname + "/search" },
+                        {},
                         "",
-                        "/search?search_keyword=" + value
+                        "/search?" + params.toString()
                     );
-                    // console.log(value);
-                    var xmlHttp = new XMLHttpRequest();
-                    console.log(url);
-                    xmlHttp.open("get", url, false); // false for synchronous request
-                    xmlHttp.send(null);
-                    $(".search_result").append(xmlHttp.responseText);
+                }
+            },
+
+            error: function (xhr, status) {
+                if (status !== "abort") {
+                    console.error("Search error:", xhr.status);
                 }
             }
         });
+
     });
+
 });

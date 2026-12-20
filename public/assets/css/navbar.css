@@ -1,0 +1,111 @@
+
+/* NAVBAR */
+.navbar {
+    background: linear-gradient(135deg, #101326, #171b35) !important;
+    border-bottom: 1px solid rgba(130, 100, 255, 0.2);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* LOGO */
+.navbar-brand {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #ffffff !important;
+}
+
+.navbar-brand .text-primary {
+    color: #8b5cf6 !important;
+    margin-right: 5px;
+}
+
+.navbar-brand .text-info {
+    color: #38bdf8 !important;
+}
+.navbar .btn-outline-danger {
+    border-radius: 7px;
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    border-color: #ef4444;
+    color: #ef4444;
+    transition: all .3s ease;
+}
+
+.navbar .btn-outline-danger:hover {
+    background: #ef4444;
+    color: #fff;
+}
+/* NAVIGATION LINKS */
+.navbar-nav .nav-link {
+    color: #c5c9dc !important;
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0 8px;
+    transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #8b5cf6 !important;
+}
+
+/* REGISTER BUTTON */
+.navbar .btn-primary {
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    border: none;
+    border-radius: 7px;
+    padding: 8px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.navbar .btn-primary:hover {
+    background: linear-gradient(135deg, #6d28d9, #3730a3);
+    transform: translateY(-2px);
+}
+
+/* USER DROPDOWN */
+.navbar .dropdown-menu {
+    background: #171b35;
+    border: 1px solid rgba(130, 100, 255, 0.2);
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.navbar .dropdown-item {
+    color: #c5c9dc;
+    font-size: 14px;
+    padding: 10px 18px;
+}
+
+.navbar .dropdown-item:hover {
+    background: rgba(139, 92, 246, 0.15);
+    color: #ffffff;
+}
+
+/* MOBILE MENU */
+.navbar-toggler {
+    border-color: rgba(139, 92, 246, 0.4) !important;
+}
+
+.navbar-toggler:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+@media (max-width: 991px) {
+    .navbar-nav {
+        padding-top: 10px;
+    }
+
+    .navbar-nav .nav-link {
+        margin: 4px 0;
+    }
+
+    .navbar .btn-primary {
+        display: inline-block;
+        margin-top: 8px;
+        margin-bottom: 8px;
+    }
+}

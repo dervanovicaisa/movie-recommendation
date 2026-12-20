@@ -6,26 +6,30 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Auth;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
-
+// Redirect the homepage to the home route.
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('home');
 });
 
 Auth::routes();
 
+// Home and movie listing
 Route::get('/home', [HomeController::class, 'index'])->name('home');
+
+// Movie search
 Route::get('/search', [HomeController::class, 'search']);
+
+// Movie resource routes
 Route::resource('movie', MovieController::class);
-Route::get('/movies/explore', [MovieController::class, 'exploreMovie'])->name('movie.explore');
-Route::get('/profile', [UserController::class, 'index'])->name('user.profile');
-Route::get('/delete/{id}', [UserController::class, 'destroy'])->name('user.destroy');
+
+// Explore movies
+Route::get('/movies/explore', [MovieController::class, 'exploreMovie'])
+    ->name('movie.explore');
+
+// User profile
+Route::get('/profile', [UserController::class, 'index'])
+    ->name('user.profile');
+
+// Delete user
+Route::get('/delete/{id}', [UserController::class, 'destroy'])
+    ->name('user.destroy');

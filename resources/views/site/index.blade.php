@@ -1,51 +1,74 @@
-@extends('app')
+@extends('layouts.app')
+
+@section('title', 'Explore Movies | TRACKMOVIE')
+
 @section('content')
 
-    <div class="container pt">
-        <div class="w-100">
-            <input class="w-100" type="search" name="search" id="search" placeholder=" Movie name...">
-        </div>
-        <div class="row mt centered">
-            <div id="search_result">
+<div class="container py-5">
 
+    {{-- Search --}}
+    <x-search-bar />
+
+    {{-- Movies --}}
+    <div id="movie-list" class="row">
+
+        @forelse ($movies as $movie)
+
+            @php
+                $matchingMovies = $watchlists->filter(function ($item) use ($movie) {
+                    return $item->tvmaze_id == $movie->id
+                        || (
+                            $item->tvmaze_id === null
+                            && $item->movie_name === $movie->name
+                            && $item->cover_photo === ($movie->image->original ?? null)
+                        );
+                });
+
+                $savedMovie = $matchingMovies->count() === 1
+                    ? $matchingMovies->first()
+                    : null;
+            @endphp
+
+            <x-movie-card
+                :movie="$movie"
+                :saved-movie="$savedMovie"
+                :movie-type="$movie_type"
+            />
+
+        @empty
+
+            <div class="col-12">
+                <div class="alert alert-secondary text-center">
+                    No movies found.
+                </div>
             </div>
-            @if (isset($movies))
-                @foreach ($movies as $movie)
-                    <input type="text" value="{{ Auth::id() }}" class="user_id" hidden>
-                    <div class="col-lg-4 movie_id movies" style="margin-bottom: 3%;" value="{{ $movie->id }}">
-                        <div style="margin-bottom: 3%;">
-                            <select name="mark" id="mark" class="mark" value="{{ $movie->id }}">
-                                @foreach ($movie_type as $mt)
-                                    <option value="{{ $mt->id }}" class="movie_type" value="{{ $movie->id }}">
-                                        {{ $mt->type }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <a class="zoom green  img__wrap" id="movie_id" href="{{ route('movie.show', $movie->id) }}">
-                            <div class="img__wrap">
-                                @if ($movie->image != null)
 
-                                    <img class="img-responsive" src="{{ $movie->image->original }}"
-                                        value="{{ $movie->id }}" />
+        @endforelse
 
-                                @endif
-                                <div class="movie-description">
-                                    <div class="text">
-                                        <p id="moviename" class="moviename" value="{{ $movie->id }}">
-                                            <b>{{ $movie->name }}</b>
-                                        </p>
-                                        @foreach ($movie->genres as $genre)
-                                            <h6 class="genre"  value="{{ $movie->id }}">{{ $genre }} </h6>
-                                        @endforeach
-                                    </div>
-                                </div>
-                        </a>
-                    </div>
-        </div>
-        @endforeach
-        @endif
     </div>
-    </div>
-    <script src="assets/js/storeMovieAjax.js"></script>
-    <script src="assets/js/search.js"></script>
+
+    {{-- Infinite scroll --}}
+    <div id="movie-scroll-sentinel" aria-hidden="true"></div>
+
+    <p id="movie-load-status"
+       class="text-center text-muted py-3"
+       role="status"
+       aria-live="polite">
+    </p>
+
+    {{-- Pagination --}}
+    <x-pagination
+        :page="$page"
+        :movies="$movies"
+        :has-next-page="$hasNextPage"
+    />
+
+</div>
+
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('assets/js/storeMovieAjax.js') }}"></script>
+    <script src="{{ asset('assets/js/infiniteMovies.js') }}"></script>
+    <script src="{{ asset('assets/js/search.js') }}"></script>
+@endpush

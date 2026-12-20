@@ -1,0 +1,292 @@
+   :root {
+            --bg: #0b1020;
+            --surface: #141b30;
+            --accent: #8170ff;
+            --blue: #368ce8;
+            --text: #ffffff;
+            --muted: #929bb2;
+            --border: rgba(255,255,255,.09);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            min-height: 100%;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        #app {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* NAVBAR */
+
+        .custom-navbar {
+            min-height: 78px;
+            padding: 12px 0;
+            background: rgba(11,16,32,.96);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 5px 25px rgba(0,0,0,.15);
+            position: relative;
+            z-index: 1000;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: white !important;
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .brand-icon {
+            width: 37px;
+            height: 37px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            color: white;
+            background: linear-gradient(135deg, var(--accent), var(--blue));
+            font-size: 15px;
+            box-shadow: 0 5px 18px rgba(129,112,255,.3);
+        }
+
+        .brand-text span {
+            color: #9b8cff;
+        }
+
+        .main-nav .nav-link,
+        .account-nav .nav-link {
+            color: #aab3c8 !important;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 12px 16px !important;
+            transition: .25s;
+        }
+
+        .main-nav .nav-link:hover,
+        .account-nav .login-link:hover {
+            color: white !important;
+        }
+
+        .main-nav .nav-link.active {
+            color: white !important;
+            position: relative;
+        }
+
+        .main-nav .nav-link.active::after {
+            content: "";
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: 3px;
+            height: 2px;
+            border-radius: 5px;
+            background: linear-gradient(90deg, var(--accent), var(--blue));
+        }
+
+        .register-btn {
+            display: inline-flex !important;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 19px !important;
+            border-radius: 9px;
+            color: white !important;
+            background: linear-gradient(110deg, var(--accent), var(--blue));
+            transition: .25s;
+        }
+
+        .register-btn:hover {
+            color: white !important;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(90,104,235,.3);
+        }
+
+        .btn-arrow {
+            font-size: 17px;
+        }
+
+        /* USER MENU */
+
+        .user-dropdown {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar,
+        .dropdown-avatar {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), var(--blue));
+        }
+
+        .user-name {
+            color: white;
+        }
+
+        .custom-dropdown {
+            min-width: 220px;
+            padding: 10px;
+            margin-top: 12px;
+            background: #172039;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,.35);
+        }
+
+        .dropdown-user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            color: white;
+        }
+
+        .dropdown-user-info strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .dropdown-user-info small {
+            display: block;
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .dropdown-divider {
+            border-top-color: var(--border);
+        }
+
+        .custom-dropdown .dropdown-item {
+            padding: 10px;
+            border-radius: 7px;
+            color: #dce2f0;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .custom-dropdown .dropdown-item:hover {
+            color: white;
+            background: rgba(129,112,255,.15);
+        }
+
+        .logout-icon {
+            margin-right: 8px;
+            color: #a99bff;
+        }
+
+        /* MOBILE NAVBAR */
+
+        .custom-toggler {
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none !important;
+        }
+
+        .toggler-line {
+            display: block;
+            width: 22px;
+            height: 2px;
+            margin: 5px 0;
+            border-radius: 5px;
+            background: white;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            flex: 1;
+            width: 100%;
+            position: relative;
+        }
+
+        /* FOOTER */
+
+        .site-footer {
+            padding: 22px 0;
+            text-align: center;
+            background: #090e1b;
+            border-top: 1px solid var(--border);
+        }
+
+        .site-footer p {
+            margin: 0;
+            color: #758099;
+            font-size: 11px;
+            letter-spacing: .5px;
+        }
+
+        .site-footer strong {
+            color: white;
+        }
+
+        .site-footer strong span {
+            color: #9b8cff;
+        }
+
+        @media (max-width: 991px) {
+            .custom-navbar {
+                padding: 13px 0;
+            }
+
+            .navbar-collapse {
+                padding: 15px 0 8px;
+            }
+
+            .main-nav .nav-link,
+            .account-nav .nav-link {
+                padding: 11px 8px !important;
+            }
+
+            .main-nav .nav-link.active::after {
+                display: none;
+            }
+
+            .register-btn {
+                display: inline-flex !important;
+                width: fit-content;
+                margin-top: 5px;
+            }
+
+            .account-nav {
+                margin-top: 8px;
+            }
+
+            .custom-dropdown {
+                margin-top: 5px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .brand-logo {
+                font-size: 16px;
+            }
+
+            .site-footer {
+                padding: 18px 10px;
+            }
+        }

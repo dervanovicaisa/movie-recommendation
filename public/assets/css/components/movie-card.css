@@ -1,0 +1,217 @@
+/* =================================
+   MOVIE CARD
+================================= */
+
+#movie-list .movie-card,
+#movie-list .card {
+    background: linear-gradient(145deg, #171b35, #111426) !important;
+    border: 1px solid rgba(139, 92, 246, 0.16) !important;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+#movie-list .movie-card:hover,
+#movie-list .card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(139, 92, 246, 0.55) !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Poster */
+
+#movie-list .card-img-top {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+#movie-list .card:hover .card-img-top {
+    transform: scale(1.04);
+}
+
+#movie-list .card > a {
+    display: block;
+    overflow: hidden;
+    background: #20243d;
+}
+
+/* Card body */
+
+#movie-list .card-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+#movie-list .card-title {
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    min-height: 45px;
+    margin-bottom: 12px;
+}
+
+/* Genres */
+
+#movie-list .badge-info {
+    background: rgba(139, 92, 246, 0.16);
+    color: #bda9ff;
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 5px 8px;
+}
+
+/* View movie button */
+
+#movie-list .btn-primary {
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    border: none;
+    border-radius: 7px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 9px;
+    transition: all 0.3s ease;
+}
+
+#movie-list .btn-primary:hover {
+    background: linear-gradient(135deg, #6d28d9, #3730a3);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(124, 58, 237, 0.25);
+}
+
+/* Missing poster */
+
+#movie-list .bg-secondary {
+    background: #20243d !important;
+}
+
+
+.movie-card {
+    background: #15182b;
+    color: #fff;
+    border: 1px solid rgba(139, 92, 246, 0.15);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all .3s ease;
+}
+
+.movie-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(139, 92, 246, .65);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+}
+
+.movie-poster-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+.movie-poster {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    transition: transform .4s ease;
+}
+
+.movie-card:hover .movie-poster {
+    transform: scale(1.04);
+}
+
+.movie-no-image {
+    height: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #242840;
+    color: #a5a9c0;
+    gap: 10px;
+}
+
+.movie-no-image i {
+    font-size: 35px;
+}
+
+.movie-status-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .7px;
+    z-index: 2;
+}
+
+.movie-status-towatch {
+    background: #7c3aed;
+    color: #fff;
+}
+
+.movie-status-watching {
+    background: #0284c7;
+    color: #fff;
+}
+
+.movie-status-watched {
+    background: #16a34a;
+    color: #fff;
+}
+
+.movie-status-favorite {
+    background: #db2777;
+    color: #fff;
+}
+
+.movie-status-none {
+    background: #343a50;
+    color: #d1d5db;
+}
+
+.movie-title {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    min-height: 40px;
+}
+
+.movie-genres .badge {
+    background: rgba(56, 189, 248, .15);
+    color: #7dd3fc;
+    font-weight: 500;
+}
+
+.movie-card .btn-primary {
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    border: none;
+    border-radius: 6px;
+}
+
+.movie-card .btn-primary:hover {
+    background: linear-gradient(135deg, #6d28d9, #3730a3);
+}
+
+/* Responsive */
+
+@media (max-width: 575px) {
+    #movie-list .card-img-top {
+        height: 250px;
+    }
+
+    #movie-list .card-body {
+        padding: 11px;
+    }
+
+    #movie-list .card-title {
+        font-size: 13px;
+        min-height: 38px;
+    }
+}

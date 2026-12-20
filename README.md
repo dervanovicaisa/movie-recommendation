@@ -6,6 +6,7 @@ The original server-rendered version of a movie discovery and recommendation app
 
 - User registration, login, and logout
 - Browse and search movies
+- Browse the TVMaze movie list 10 at a time with infinite scrolling or Previous and Next pages
 - Add movies to a personal watchlist
 - View a user profile and remove watchlist entries
 - Recommendations based on users' watchlists

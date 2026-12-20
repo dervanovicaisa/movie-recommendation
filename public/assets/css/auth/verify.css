@@ -1,0 +1,23 @@
+
+.verify-card {
+    background: linear-gradient(145deg, #171b35, #101326);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: 15px;
+}
+
+.verify-icon {
+    font-size: 55px;
+    color: #8b5cf6;
+}
+
+.verify-card .btn-primary {
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    border: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.verify-card .btn-primary:hover {
+    background: linear-gradient(135deg, #6d28d9, #3730a3);
+    transform: translateY(-2px);
+}

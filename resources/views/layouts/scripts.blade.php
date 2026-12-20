@@ -1,6 +1,10 @@
-<script src="/assets/js/bootstrap.min.js" type="script/text"></script>
-<script src="/assets/js/hover.zoom.conf.js" type="script/text"></script>
-<script src="/assets/js/hover.zoom.js" type="script/text"></script>
-<script src="/assets/js/hover.zoom.js" type="script/text"></script>
-<script src="https://code.jquery.com/jquery-3.4.1.min.js"
-integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+
+<!-- Bootstrap 4 -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Application scripts -->
+<script src="{{ asset('assets/js/storeMovieAjax.js') }}"></script>
+<script src="{{ asset('assets/js/infiniteMovies.js') }}"></script>
+<script src="{{ asset('assets/js/search.js') }}"></script>

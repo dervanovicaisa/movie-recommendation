@@ -1,0 +1,45 @@
+/* =================================
+   MOVIE PAGINATION
+================================= */
+
+#movie-pagination .pagination {
+    gap: 5px;
+}
+
+#movie-pagination .page-item .page-link {
+    background: #171b35;
+    border: 1px solid #303654;
+    border-radius: 7px;
+    color: #c5c9dc;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+
+    padding: 10px 17px;
+    transition: all 0.25s ease;
+}
+
+#movie-pagination .page-item .page-link:hover {
+    background: #292044;
+    border-color: #8b5cf6;
+    color: #ffffff;
+}
+
+#movie-pagination .page-item.active .page-link {
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    border-color: transparent;
+    color: #ffffff;
+}
+
+#movie-pagination .page-item.disabled .page-link {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+@media (max-width: 575px) {
+    #movie-pagination .page-item .page-link {
+        padding: 8px 12px;
+        font-size: 11px;
+    }
+}

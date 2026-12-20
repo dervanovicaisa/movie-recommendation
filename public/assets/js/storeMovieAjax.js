@@ -1,32 +1,32 @@
-$(".movie_id").each(function() {
-    let movie_id = $(this).attr("value");
-    $(".mark[value='" + movie_id + "']").on("change", function() {
-        let user_id = $(".user_id").attr("value");
-        let movie_type_id = $(this).val();
-        let movie_img_url = $(".img-responsive[value='" + movie_id + "']").attr(
-            "src"
-        );
-        let movie_name = $(".moviename[value='" + movie_id + "']").text();
-        let movie_genre = $(".genre[value='" + movie_id + "']")
-            .text()
-            .split(" ");
-        movie_genre.pop();
+$(document).ready(function () {
+    $('.mark').on('change', function () {
+        let select = $(this);
+
         $.ajax({
-            headers: {
-                "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content")
-            },
-            type: "post",
-            url: "/movie",
+            type: 'POST',
+            url: '/movie',
             data: {
-                user_id: user_id,
-                movie_type_id: movie_type_id,
-                movie_img_url: movie_img_url,
-                movie_name: movie_name,
-                movie_genre: movie_genre
+                _token: $('meta[name="csrf-token"]').attr('content'),
+                tvmaze_id: select.data('movie-id'),
+                movie_name: select.data('movie-name'),
+                movie_img_url: select.data('movie-image'),
+                movie_type_id: select.val(),
+                movie_genre: select.data('movie-genres') || []
             },
-            dataType: "text",
-            success: function(msg) {
-                console.log("date successfull sended!" + "\nMessage: " + msg);
+            dataType: 'json',
+
+            success: function (response) {
+                select.attr('data-saved-status', response.movie_type_id);
+
+                select.closest('.watchlist-control')
+                    .find('.watchlist-message')
+                    .text(response.message);
+            },
+
+            error: function (xhr) {
+                console.error(xhr.responseJSON || xhr.responseText);
+
+                alert('Unable to update your watchlist.');
             }
         });
     });

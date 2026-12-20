@@ -1,30 +1,38 @@
-<div id="footer">
+<footer id="footer" class="py-4">
     <div class="container">
         <div class="row">
-            <div class="col-lg-4">
-                <h4>My Bunker</h4>
+
+            <div class="col-lg-4 col-md-4 mb-3">
+                <h5>TRACK<span>MOVIE</span></h5>
                 <p>
-                    Some Address 987,<br/>
-                    +34 9054 5455, <br/>
-                    Madrid, Spain.
+                    Discover movies, explore new stories
+                    and find your next favorite film.
                 </p>
             </div>
-            
-            <div class="col-lg-4">
-                <h4>My Links</h4>
+
+            <div class="col-lg-4 col-md-4 mb-3">
+                <h5>Quick Links</h5>
                 <p>
-                    <a href="#">Dribbble</a><br/>
-                    <a href="#">Twitter</a><br/>
-                    <a href="#">Facebook</a>
+                    <a href="{{ url('/') }}">Home</a><br>
+                    <a href="{{ url('/movies') }}">Movies</a><br>
+                    <a href="{{ route('login') }}">Login</a>
                 </p>
             </div>
-            
-            <div class="col-lg-4">
-                <h4>Track Movie App</h4>
-                <p>This is a movie web app....</p>
+
+            <div class="col-lg-4 col-md-4 mb-3">
+                <h5>About Us</h5>
+                <p>
+                    Track Movie is your place to discover
+                    movies and explore cinematic experiences.
+                </p>
             </div>
-        
+
         </div>
-    
+
+        <hr>
+
+        <div class="text-center copyright">
+            © {{ date('Y') }} TRACKMOVIE. All rights reserved.
+        </div>
     </div>
-</div>
+</footer>
