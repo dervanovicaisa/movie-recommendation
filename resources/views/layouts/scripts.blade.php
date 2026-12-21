@@ -8,3 +8,4 @@
 <script src="{{ asset('assets/js/storeMovieAjax.js') }}"></script>
 <script src="{{ asset('assets/js/infiniteMovies.js') }}"></script>
 <script src="{{ asset('assets/js/search.js') }}"></script>
+<script src="{{ asset('assets/js/assistant.js') }}"></script>

@@ -28,4 +28,5 @@
 <link rel="stylesheet" href="{{ asset('assets/css/auth/reset-password.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/auth/verify.css') }}">
 
-
+<!-- Assistant styles -->
+<link rel="stylesheet" href="{{ asset('assets/css/components/assistant.css') }}">

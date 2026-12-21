@@ -40,6 +40,11 @@
                             Explore
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('assistant.index') }}">
+                            <i class="fas fa-robot"></i> AI Assistant
+                        </a>
+                     </li>
 
                 </ul>
 

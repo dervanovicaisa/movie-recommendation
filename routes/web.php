@@ -5,6 +5,7 @@ use App\Http\Controllers\MovieController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\MovieAssistantController;
 
 // Redirect the homepage to the home route.
 Route::get('/', function () {
@@ -33,3 +34,15 @@ Route::get('/profile', [UserController::class, 'index'])
 // Delete user
 Route::get('/delete/{id}', [UserController::class, 'destroy'])
     ->name('user.destroy');
+
+Route::middleware('auth')->group(function () {
+    Route::post('/assistant/ask', [MovieAssistantController::class, 'ask'])
+            ->name('assistant.ask');
+    Route::post('/assistant/ask', [MovieAssistantController::class, 'ask'])
+    ->middleware('throttle:10,1')
+    ->name('assistant.ask');
+});
+
+Route::get('/assistant', function () {
+    return view('site.assistant');
+})->name('assistant.index');
