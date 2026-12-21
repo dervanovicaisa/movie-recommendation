@@ -15,7 +15,11 @@ TRACKMOVIE is a movie and TV series tracking and recommendation web application 
 - **Personalized Recommendations** – Discover new series based on user preferences and watchlist activity.
 - **Similarity-Based Recommendations** – Compare user interests using the Cosine Similarity algorithm.
 - **Collaborative Filtering** – Use the watchlists of users with similar interests to find new recommendations.
-- **TVmaze API Integration** – Retrieve TV series information and posters.
+- **TVmaze API Integration** – Retrieve TV series information, genres, and posters.
+- **AI Movie Assistant** – Get movie and TV series recommendations through an AI-powered conversational assistant.
+- **Automatic Recommendation Sources** – The AI assistant considers the user's watchlist, Explore titles, and general recommendations.
+- **Ollama Integration** – Run the AI assistant locally using the Ollama framework and the Llama 3.2 model.
+- **Chat Management** – Start a new conversation or clear the current chat.
 - **Responsive Design** – Interface adapted for different screen sizes.
 
 ## Recommendation System
@@ -28,6 +32,51 @@ TRACKMOVIE uses a hybrid recommendation approach that combines:
 4. **Weighted Preferences** – Assigns different importance to titles depending on their watching status.
 5. **TVmaze API** – Provides additional series recommendations when local watchlist data is insufficient.
 
+## AI Assistant
+
+TRACKMOVIE includes an AI-powered conversational assistant that helps users discover movies and TV series.
+
+The assistant uses **Ollama** with the **Llama 3.2** model to generate recommendations locally.
+
+### AI Assistant Features
+
+- **Watchlist-Based Recommendations** – Suggests titles based on the user's personal watchlist and watching preferences.
+- **Explore Recommendations** – Considers additional titles retrieved from the TVmaze API.
+- **General Recommendations** – Provides recommendations based on user requests, genres, and preferences.
+- **Automatic Source Selection** – Automatically considers available recommendation sources without requiring the user to select one manually.
+- **Conversational Interaction** – Allows users to ask questions and receive recommendations in natural language.
+- **New Chat** – Starts a new conversation and resets the displayed messages.
+- **Clear Chat** – Clears the current conversation.
+
+### AI Integration
+
+The application communicates with a locally running Ollama instance through its HTTP API.
+
+Configuration is stored in the `.env` file:
+
+```env
+OLLAMA_HOST=http://127.0.0.1:11434
+OLLAMA_MODEL=llama3.2
+```
+
+The corresponding configuration is defined in `config/services.php`:
+
+```php
+'ollama' => [
+    'host' => env('OLLAMA_HOST', 'http://127.0.0.1:11434'),
+    'model' => env('OLLAMA_MODEL', 'llama3.2'),
+],
+```
+
+### AI Security
+
+- The assistant is available only to authenticated users.
+- User-specific watchlist data is retrieved on the Laravel backend.
+- The assistant receives only the recommendation context required to generate responses.
+- The AI model does not have direct access to the application database.
+- API communication is handled server-side.
+- Request validation and rate limiting help protect the assistant endpoint.
+
 ## Technologies Used
 
 - PHP 8.4
@@ -38,6 +87,8 @@ TRACKMOVIE uses a hybrid recommendation approach that combines:
 - CSS3
 - JavaScript
 - TVmaze API
+- Ollama
+- Llama 3.2
 
 ## Database Structure
 
@@ -156,11 +207,19 @@ erDiagram
     }
 ```
 
-## External API
+## External APIs and Services
+
+### TVmaze API
 
 TRACKMOVIE uses the [TVmaze API](https://www.tvmaze.com/api) to retrieve TV series information, genres, and poster images.
 
 The API endpoints used in this project do not require an API key.
+
+### Ollama
+
+TRACKMOVIE uses [Ollama](https://ollama.com/) to run its AI assistant locally.
+
+The assistant uses the Llama 3.2 model and communicates with Ollama through its local HTTP API.
 
 ## Installation and Setup
 
@@ -205,7 +264,26 @@ DB_CONNECTION=sqlite
 php artisan migrate
 ```
 
-### 6. Start the application
+### 6. Configure the AI assistant
+
+Install Ollama from [ollama.com](https://ollama.com/).
+
+Download the Llama 3.2 model:
+
+```bash
+ollama pull llama3.2
+```
+
+Start Ollama and configure the `.env` file:
+
+```env
+OLLAMA_HOST=http://127.0.0.1:11434
+OLLAMA_MODEL=llama3.2
+```
+
+Make sure Ollama is running before using the AI assistant.
+
+### 7. Start the application
 
 Run the frontend development server:
 
@@ -230,22 +308,33 @@ movie-recommendation/
 ├── app/
 │   ├── Http/
 │   │   └── Controllers/
-│   │       └── MovieController.php
-│   └── Models/
-│       ├── User.php
-│       ├── Watchlist.php
-│       ├── MovieGenres.php
-│       └── MovieType.php
+│   │       ├── MovieController.php
+│   │       └── MovieAssistantController.php
+│   ├── Models/
+│   │   ├── User.php
+│   │   ├── Watchlist.php
+│   │   ├── MovieGenres.php
+│   │   └── MovieType.php
+│   └── Services/
+│       ├── MovieAssistantService.php
+│       └── MovieRecommendationContext.php
+├── config/
+│   └── services.php
 ├── database/
 │   ├── migrations/
 │   └── database.sqlite
 ├── public/
 │   └── assets/
-│       └── css/
+│       ├── css/
+│       │   └── components/
+│       │       └── assistant.css
+│       └── js/
+│           └── assistant.js
 ├── resources/
 │   └── views/
 │       ├── layouts/
 │       └── site/
+│           └── assistant.blade.php
 ├── routes/
 │   └── web.php
 └── README.md
